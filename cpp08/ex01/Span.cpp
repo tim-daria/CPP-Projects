@@ -14,6 +14,8 @@
 
 #include <iostream>
 #include <algorithm>
+#include <climits>
+#include <iterator>
 
 Span::Span() : _max_length(0) {}
 
@@ -32,22 +34,28 @@ Span& Span::operator=(const Span &other) {
 Span::~Span() {}
 
 void Span::addNumber(int number) {
-	unsigned int current_length = _numbers.size();
-	if (current_length == _max_length) {
+	if (_numbers.size() == _max_length) {
 		throw SpanIsFullException();
 	}
 	_numbers.push_back(number);
 }
 
+void Span::addNumbers(std::vector<int>::const_iterator first,
+                      std::vector<int>::const_iterator last) {
+	if (_numbers.size() + std::distance(first, last) > _max_length) {
+		throw SpanIsFullException();
+	}
+	_numbers.insert(_numbers.end(), first, last);
+}
+
 int Span::shortestSpan() {
-	unsigned int current_length = _numbers.size();
-	if (current_length < 2) {
+	if (_numbers.size() < 2) {
 		throw SpanTooShortException();
 	}
-	sort(_numbers.begin(), _numbers.end());
+	std::sort(_numbers.begin(), _numbers.end());
 	int shortest_span = INT_MAX;
 	int previous = *_numbers.begin();
-	for (std::vector<int>::iterator it = _numbers.begin(); it != _numbers.end(); ++it) {
+	for (std::vector<int>::iterator it = _numbers.begin() + 1; it != _numbers.end(); ++it) {
 		if (*it - previous < shortest_span) {
 			shortest_span = *it - previous;
 		}
@@ -57,13 +65,12 @@ int Span::shortestSpan() {
 }
 
 int Span::longestSpan() const {
-	unsigned int current_length = _numbers.size();
-	if (current_length < 2) {
+	if (_numbers.size() < 2) {
 		throw SpanTooShortException();
 	}
 	int min_val = *_numbers.begin();
 	int max_val = *_numbers.begin();
-	for (std::vector<int>::iterator it = _numbers.begin(); it != _numbers.end(); ++it) {
+	for (std::vector<int>::const_iterator it = _numbers.begin(); it != _numbers.end(); ++it) {
 		if (*it < min_val) {
 			min_val = *it;
 		}
