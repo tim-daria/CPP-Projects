@@ -48,14 +48,15 @@ void Span::addNumbers(std::vector<int>::const_iterator first,
 	_numbers.insert(_numbers.end(), first, last);
 }
 
-int Span::shortestSpan() {
+int Span::shortestSpan() const {
 	if (_numbers.size() < 2) {
 		throw SpanTooShortException();
 	}
-	std::sort(_numbers.begin(), _numbers.end());
+	std::vector<int> sorted(_numbers);
+	std::sort(sorted.begin(), sorted.end());
 	int shortest_span = INT_MAX;
-	int previous = *_numbers.begin();
-	for (std::vector<int>::iterator it = _numbers.begin() + 1; it != _numbers.end(); ++it) {
+	int previous = *sorted.begin();
+	for (std::vector<int>::const_iterator it = sorted.begin() + 1; it != sorted.end(); ++it) {
 		if (*it - previous < shortest_span) {
 			shortest_span = *it - previous;
 		}
