@@ -84,7 +84,7 @@ int Span::longestSpan() const {
 }
 
 const char *SpanIsFullException::what() const throw() {
-    return "This number can't be added: no space";
+    return "This number can't be added: not enough space";
 }
 
 const char *SpanTooShortException::what() const throw() {
