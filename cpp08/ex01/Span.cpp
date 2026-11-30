@@ -15,7 +15,6 @@
 #include <iostream>
 #include <algorithm>
 #include <climits>
-#include <iterator>
 
 Span::Span() : _max_length(0) {}
 
@@ -38,14 +37,6 @@ void Span::addNumber(int number) {
 		throw SpanIsFullException();
 	}
 	_numbers.push_back(number);
-}
-
-void Span::addNumbers(std::vector<int>::const_iterator first,
-                      std::vector<int>::const_iterator last) {
-	if (_numbers.size() + std::distance(first, last) > _max_length) {
-		throw SpanIsFullException();
-	}
-	_numbers.insert(_numbers.end(), first, last);
 }
 
 int Span::shortestSpan() const {

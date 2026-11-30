@@ -13,6 +13,7 @@
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
+#include <list>
 #include "Span.hpp"
 
 int main( void ) {
@@ -109,6 +110,24 @@ int main( void ) {
 		sp.addNumber(7);
 		std::cout << sp.shortestSpan() << std::endl;
 		std::cout << sp.longestSpan() << std::endl;
+	}
+
+	// 8. addNumbers: works with list
+	std::cout << "Test 8: works with list" << std::endl;
+	{
+		Span sp(10);
+		sp.addNumber(1);
+		std::list<int> nums;
+		nums.push_back(2);
+		nums.push_back(3);
+		nums.push_back(4);
+		try {
+			sp.addNumbers(nums.begin(), nums.end());
+			std::cout << sp.shortestSpan() << std::endl;
+			std::cout << sp.longestSpan() << std::endl;
+		} catch (SpanIsFullException const& e) {
+			std::cout << e.what() << std::endl;
+		}
 	}
 
 	return 0;

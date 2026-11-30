@@ -28,8 +28,11 @@ class Span
 	~Span();
 
 	void addNumber(int number);
-	void addNumbers(std::vector<int>::const_iterator first,
-	                std::vector<int>::const_iterator last);
+	template <typename It>
+	void addNumbers(It first, It last) {
+		for (It it = first; it != last; ++it)
+			addNumber(*it);
+	}
 	int shortestSpan() const;
 	int longestSpan() const;
 };
