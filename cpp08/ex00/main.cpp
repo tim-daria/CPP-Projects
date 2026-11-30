@@ -13,7 +13,6 @@
 #include <vector>
 #include <list>
 #include <set>
-#include <deque>
 #include "easyfind.hpp"
 
 // helper: prints the found value,
