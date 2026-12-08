@@ -1,0 +1,187 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ScalarConverter.cpp                                :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dtimofee <dtimofee@student.42berlin.de>    #+#  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026-12-08 08:00:28 by dtimofee          #+#    #+#             */
+/*   Updated: 2026-12-08 08:00:28 by dtimofee         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include <iostream>
+#include <iomanip>
+#include <cctype>
+#include <limits>
+
+#include "ScalarConverter.hpp"
+
+bool isInt(const std::string& s) {
+	if(!std::isdigit(s[0]) && s[0] != '+' && s[0] != '-') {
+		return false;
+	}
+	for(ssize_t i = 1; i < s.size(); i++) {
+		if(!std::isdigit(s[i])) {
+			return false;
+		}
+	}
+	return true;
+}
+
+bool isDoubleFormat(const std::string& s) {
+	int dot = 0;
+	if(!std::isdigit(s[0]) && s[0] != '+' && s[0] != '-') {
+		return false;
+	}
+	for(ssize_t i = 1; i < s.size(); i++) {
+		if(s[i] == '.') {
+			dot++;
+			continue;
+		}
+		if(!std::isdigit(s[i])) {
+			return false;
+		}
+	}
+	if(dot > 1) {
+		return false;
+	}
+	return true;
+}
+
+void printFloat(float f) {
+	std::cout << "float: ";
+	if (f != f) {
+		std::cout << "nanf";
+	} else if (f == std::numeric_limits<float>::infinity()) {
+		std::cout << "+inff";
+	} else if (f == -std::numeric_limits<float>::infinity()) {
+		std::cout << "-inff";
+	} else {
+		std::cout << std::fixed << std::setprecision(1) << f << "f";
+	}
+	std::cout << std::endl;
+}
+
+void printDouble(double d) {
+	std::cout << "double: ";
+	if (d != d) {
+		std::cout << "nan";
+	} else if (d == std::numeric_limits<double>::infinity()) {
+		std::cout << "+inf";
+	} else if (d == -std::numeric_limits<double>::infinity()) {
+		std::cout << "-inf";
+	} else {
+		std::cout << std::fixed << std::setprecision(1) << d;
+	}
+	std::cout << std::endl;
+}
+
+void fromDouble(const std::string& s) {
+	double d = std::strtod(s.c_str(), NULL);
+
+	std::cout << "char: ";
+	if (d != d || d < 0.0 || d > 127.0) {
+		std::cout << "impossible";
+	} else if (!std::isprint(static_cast<int>(d))) {
+		std::cout << "Non displayable";
+	} else {
+		std::cout << "'" << static_cast<char>(d) << "'";
+	}
+	std::cout << std::endl;
+	std::cout << "int: ";
+	if (d != d || d < -2147483648.0 || d >= 2147483648.0) {
+		std::cout << "impossible";
+	} else {
+		std::cout << static_cast<int>(d);
+	}
+	printFloat(static_cast<float>(d));
+	printDouble(d);
+}
+
+void fromFloat(const std::string& s) {
+	float f = static_cast<float>(std::strtod(s.c_str(), NULL));
+
+	std::cout << "char: ";
+	if (f != f || f < 0.0f || f > 127.0f) {
+		std::cout << "impossible";
+	} else if (!std::isprint(static_cast<int>(f))) {
+		std::cout << "Non displayable";
+	} else {
+		std::cout << "'" << static_cast<char>(f) << "'";
+	}
+	std::cout << std::endl;
+	std::cout << "int: ";
+	if (f != f || f < -2147483648.0f || f >= 2147483648.0f) {
+		std::cout << "impossible";
+	} else {
+		std::cout << static_cast<int>(f);
+	}
+	printFloat(f);
+	printDouble(static_cast<double>(f));
+}
+
+void fromInt(const std::string& s) {
+	int i = static_cast<int>(std::strtol(s.c_str(), NULL, 10));
+
+	std::cout << "char: ";
+	if (i < 0 || i > 127) {
+		std::cout << "impossible";
+	} else if (!std::isprint(i)) {
+		std::cout << "Non displayable";
+	} else {
+		std::cout << "'" << static_cast<char>(i) << "'";
+	}
+	std::cout << std::endl;
+	std::cout << "int: " << i << std::endl;
+	printFloat(static_cast<float>(i));
+	printDouble(static_cast<double>(i));
+}
+
+void fromChar(const std::string& s) {
+	char c = s[0];
+
+	std::cout << "char: " << c << std::endl;
+	std::cout << "int: " << static_cast<int>(c) << std::endl;
+	printFloat(static_cast<float>(c));
+	printDouble(static_cast<double>(c));
+}
+
+ScalarConverter::Type ScalarConverter::detectType(const std::string& s) {
+	if(s.empty()) {
+		return INVALID;
+	} else if(s == "-inff" || s == "+inff" || s == "nanf") {
+		return FLOAT;
+	} else if(s == "-inf" || s == "+inf" || s == "nan") {
+		return DOUBLE;
+	} else if(s.size() == 1 && !std::isdigit(s[0])) {
+		return CHAR;
+	} else if(isInt(s)) {
+		return INT;
+	} else if(s[s.size() - 1] == 'f' && isDoubleFormat(s.substr(0, s.size() - 1))) {
+		return FLOAT;
+	} else if(isDoubleFormat(s)) {
+		return DOUBLE;
+	} else {
+		return INVALID;
+	}
+}
+
+void ScalarConverter::convert(const std::string& value) {
+	switch(detectType(value)) {
+		case CHAR:
+		fromChar(value);
+		break;
+		case INT:
+		fromInt(value);
+		break;
+		case FLOAT:
+		fromFloat(value);
+		break;
+		case DOUBLE:
+		fromDouble(value);
+		break;
+		case INVALID:
+			std::cout << "Invalid input" << std::endl;
+	}
+}
