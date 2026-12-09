@@ -3,20 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   functions.cpp                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dtimofee <dtimofee@student.42berlin.de>    #+#  +:+       +#+        */
+/*   By: dtimofee <dtimofee@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026-12-07 21:58:10 by dtimofee          #+#    #+#             */
-/*   Updated: 2026-12-07 21:58:10 by dtimofee         ###   ########.fr       */
+/*   Created: 2026/12/07 21:58:10 by dtimofee          #+#    #+#             */
+/*   Updated: 2026/12/09 15:45:26 by dtimofee         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-#include <random>
-#include <iostream>
 
+#include <iostream>
+#include <exception>
+#include <cstdlib>
 #include "Classes.hpp"
 
 
 Base *generate(void) {
-	int random_value = rand() % 3;
+	int random_value = std::rand() % 3;
 	switch (random_value)
 	{
 	case 0:
@@ -29,7 +30,7 @@ Base *generate(void) {
 		std::cout << "generated: C" << std::endl;
 		return new C();
 	default:
-		return nullptr;
+		return NULL;
 	}
 }
 
@@ -50,16 +51,16 @@ void identify(Base &p){
 		(void)dynamic_cast<A&>(p);
 		std::cout << "A" << std::endl;
 		return;
-	} catch(std::bad_cast &e) {}
+	} catch(std::exception &e) {}
 	try {
 		(void)dynamic_cast<B&>(p);
 		std::cout << "B" << std::endl;
 		return;
-	} catch(std::bad_cast &e) {}
+	} catch(std::exception &e) {}
 	try {
 		(void)dynamic_cast<C&>(p);
 		std::cout << "C" << std::endl;
 		return;
-	} catch(std::bad_cast &e) {}
+	} catch(std::exception &e) {}
 	std::cout << "Unknown" << std::endl;
 }
