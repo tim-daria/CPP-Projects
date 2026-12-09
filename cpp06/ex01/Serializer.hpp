@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   Serializer.hpp                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dtimofee <dtimofee@student.42berlin.de>    #+#  +:+       +#+        */
+/*   By: dtimofee <dtimofee@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026-12-07 21:40:52 by dtimofee          #+#    #+#             */
-/*   Updated: 2026-12-07 21:40:52 by dtimofee         ###   ########.fr       */
+/*   Created: 2026/12/07 21:40:52 by dtimofee          #+#    #+#             */
+/*   Updated: 2026/12/09 15:46:55 by dtimofee         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #pragma once
 
-#include <cstdint>
+#include <stdint.h>
 #include "Data.hpp"
 
 class Serializer {
