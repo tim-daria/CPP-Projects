@@ -18,7 +18,7 @@
 
 #include "ScalarConverter.hpp"
 
-bool isInt(const std::string& s) {
+bool ScalarConverter::isInt(const std::string& s) {
 	size_t i = 0;
 	if(s[i] == '+' || s[i] == '-') {
 		i++;
@@ -34,7 +34,7 @@ bool isInt(const std::string& s) {
 	return true;
 }
 
-bool isDoubleFormat(const std::string& s) {
+bool ScalarConverter::isDoubleFormat(const std::string& s) {
 	size_t i = 0, dots = 0, digits = 0;
 	if(s[i] == '+' || s[i] == '-') {
 		i++;
@@ -51,7 +51,7 @@ bool isDoubleFormat(const std::string& s) {
 	return dots == 1 && digits > 0;
 }
 
-void printFloat(float f) {
+void ScalarConverter::printFloat(float f) {
 	std::cout << "float: ";
 	if (f != f) {
 		std::cout << "nanf";
@@ -65,7 +65,7 @@ void printFloat(float f) {
 	std::cout << std::endl;
 }
 
-void printDouble(double d) {
+void ScalarConverter::printDouble(double d) {
 	std::cout << "double: ";
 	if (d != d) {
 		std::cout << "nan";
@@ -79,7 +79,7 @@ void printDouble(double d) {
 	std::cout << std::endl;
 }
 
-void fromDouble(const std::string& s) {
+void ScalarConverter::fromDouble(const std::string& s) {
 	double d = std::strtod(s.c_str(), NULL);
 
 	std::cout << "char: ";
@@ -102,7 +102,7 @@ void fromDouble(const std::string& s) {
 	printDouble(d);
 }
 
-void fromFloat(const std::string& s) {
+void ScalarConverter::fromFloat(const std::string& s) {
 	float f = static_cast<float>(std::strtod(s.c_str(), NULL));
 
 	std::cout << "char: ";
@@ -125,7 +125,7 @@ void fromFloat(const std::string& s) {
 	printDouble(static_cast<double>(f));
 }
 
-void fromInt(const std::string& s) {
+void ScalarConverter::fromInt(const std::string& s) {
 	int i = static_cast<int>(std::strtol(s.c_str(), NULL, 10));
 
 	std::cout << "char: ";
@@ -142,7 +142,7 @@ void fromInt(const std::string& s) {
 	printDouble(static_cast<double>(i));
 }
 
-void fromChar(const std::string& s) {
+void ScalarConverter::fromChar(const std::string& s) {
 	char c = s[0];
 
 	std::cout << "char: '" << c << "'" << std::endl;

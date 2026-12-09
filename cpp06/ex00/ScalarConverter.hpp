@@ -21,6 +21,14 @@ class ScalarConverter {
 
 	enum Type {CHAR, INT, FLOAT, DOUBLE, INVALID};
 	static Type detectType(const std::string& s);
+	static bool isInt(const std::string& s);
+	static bool isDoubleFormat(const std::string& s);
+	static void printFloat(float f);
+	static void printDouble(double d);
+	static void fromDouble(const std::string& s);
+	static void fromFloat(const std::string& s);
+	static void fromInt(const std::string& s);
+	static void fromChar(const std::string& s);
 
 	public:
 		static void convert(const std::string& value);
