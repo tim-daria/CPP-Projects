@@ -13,6 +13,7 @@
 #include <iostream>
 #include <iomanip>
 #include <cctype>
+#include <cstdlib>
 #include <limits>
 
 #include "ScalarConverter.hpp"
@@ -21,7 +22,7 @@ bool isInt(const std::string& s) {
 	if(!std::isdigit(s[0]) && s[0] != '+' && s[0] != '-') {
 		return false;
 	}
-	for(ssize_t i = 1; i < s.size(); i++) {
+	for(size_t i = 1; i < s.size(); i++) {
 		if(!std::isdigit(s[i])) {
 			return false;
 		}
@@ -34,7 +35,7 @@ bool isDoubleFormat(const std::string& s) {
 	if(!std::isdigit(s[0]) && s[0] != '+' && s[0] != '-') {
 		return false;
 	}
-	for(ssize_t i = 1; i < s.size(); i++) {
+	for(size_t i = 1; i < s.size(); i++) {
 		if(s[i] == '.') {
 			dot++;
 			continue;
@@ -58,7 +59,7 @@ void printFloat(float f) {
 	} else if (f == -std::numeric_limits<float>::infinity()) {
 		std::cout << "-inff";
 	} else {
-		std::cout << std::fixed << std::setprecision(1) << f << "f";
+		std::cout << std::fixed << std::setprecision(7) << f << "f";
 	}
 	std::cout << std::endl;
 }
@@ -72,7 +73,7 @@ void printDouble(double d) {
 	} else if (d == -std::numeric_limits<double>::infinity()) {
 		std::cout << "-inf";
 	} else {
-		std::cout << std::fixed << std::setprecision(1) << d;
+		std::cout << std::fixed << std::setprecision(7) << d;
 	}
 	std::cout << std::endl;
 }
@@ -95,6 +96,7 @@ void fromDouble(const std::string& s) {
 	} else {
 		std::cout << static_cast<int>(d);
 	}
+	std::cout << std::endl;
 	printFloat(static_cast<float>(d));
 	printDouble(d);
 }
@@ -117,6 +119,7 @@ void fromFloat(const std::string& s) {
 	} else {
 		std::cout << static_cast<int>(f);
 	}
+	std::cout << std::endl;
 	printFloat(f);
 	printDouble(static_cast<double>(f));
 }
