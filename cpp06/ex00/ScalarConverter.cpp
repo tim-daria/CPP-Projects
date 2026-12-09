@@ -19,11 +19,15 @@
 #include "ScalarConverter.hpp"
 
 bool isInt(const std::string& s) {
-	if(!std::isdigit(s[0]) && s[0] != '+' && s[0] != '-') {
+	size_t i = 0;
+	if(s[i] == '+' || s[i] == '-') {
+		i++;
+	}
+	if (i == s.size()) {
 		return false;
 	}
-	for(size_t i = 1; i < s.size(); i++) {
-		if(!std::isdigit(s[i])) {
+	for(; i < s.size(); i++) {
+		if(!std::isdigit(static_cast<unsigned char>(s[i]))) {
 			return false;
 		}
 	}
@@ -31,23 +35,20 @@ bool isInt(const std::string& s) {
 }
 
 bool isDoubleFormat(const std::string& s) {
-	int dot = 0;
-	if(!std::isdigit(s[0]) && s[0] != '+' && s[0] != '-') {
-		return false;
+	size_t i = 0, dots = 0, digits = 0;
+	if(s[i] == '+' || s[i] == '-') {
+		i++;
 	}
-	for(size_t i = 1; i < s.size(); i++) {
+	for(; i < s.size(); i++) {
 		if(s[i] == '.') {
-			dot++;
-			continue;
-		}
-		if(!std::isdigit(s[i])) {
+			dots++;
+		} else if(std::isdigit(static_cast<unsigned char>(s[i]))) {
+			digits++;
+		} else {
 			return false;
 		}
 	}
-	if(dot > 1) {
-		return false;
-	}
-	return true;
+	return dots == 1 && digits > 0;
 }
 
 void printFloat(float f) {
@@ -144,7 +145,7 @@ void fromInt(const std::string& s) {
 void fromChar(const std::string& s) {
 	char c = s[0];
 
-	std::cout << "char: " << c << std::endl;
+	std::cout << "char: '" << c << "'" << std::endl;
 	std::cout << "int: " << static_cast<int>(c) << std::endl;
 	printFloat(static_cast<float>(c));
 	printDouble(static_cast<double>(c));
@@ -160,6 +161,11 @@ ScalarConverter::Type ScalarConverter::detectType(const std::string& s) {
 	} else if(s.size() == 1 && !std::isdigit(s[0])) {
 		return CHAR;
 	} else if(isInt(s)) {
+		errno = 0;
+		long v = std::strtol(s.c_str(), NULL, 10);
+		if (errno == ERANGE || v < INT_MIN || v > INT_MAX) {
+			return DOUBLE;
+		}
 		return INT;
 	} else if(s[s.size() - 1] == 'f' && isDoubleFormat(s.substr(0, s.size() - 1))) {
 		return FLOAT;
