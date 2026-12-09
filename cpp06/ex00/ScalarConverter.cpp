@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ScalarConverter.cpp                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dtimofee <dtimofee@student.42berlin.de>    #+#  +:+       +#+        */
+/*   By: dtimofee <dtimofee@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026-12-08 08:00:28 by dtimofee          #+#    #+#             */
-/*   Updated: 2026-12-08 08:00:28 by dtimofee         ###   ########.fr       */
+/*   Created: 2026/12/08 08:00:28 by dtimofee          #+#    #+#             */
+/*   Updated: 2026/12/09 15:28:22 by dtimofee         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,8 @@
 #include <cctype>
 #include <cstdlib>
 #include <limits>
+#include <climits>
+#include <cerrno>
 
 #include "ScalarConverter.hpp"
 
