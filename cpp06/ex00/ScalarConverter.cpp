@@ -18,6 +18,14 @@
 
 #include "ScalarConverter.hpp"
 
+ScalarConverter::ScalarConverter() {}
+
+ScalarConverter::ScalarConverter(const ScalarConverter &other) { (void)other; }
+
+ScalarConverter &ScalarConverter::operator=(const ScalarConverter &other) { (void)other; return *this; }
+
+ScalarConverter::~ScalarConverter() {}
+
 bool ScalarConverter::isInt(const std::string& s) {
 	size_t i = 0;
 	if(s[i] == '+' || s[i] == '-') {
