@@ -25,11 +25,13 @@ int	main(int argc, char **argv) {
 		std::cout << "Error: could not open file." << std::endl;
 		return 1;
 	}
-	BitcoinExchange btc;
-	try{
+
+	try {
+		BitcoinExchange btc;
 		btc.compute(InputFile);
 	} catch(std::exception &e) {
 		std::cerr << "Exception: '" << e.what() << "'" << std::endl;
+		return 1;
 	}
 	return 0;
 }
