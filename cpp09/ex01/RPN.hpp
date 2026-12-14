@@ -6,7 +6,7 @@
 /*   By: dtimofee <dtimofee@student.42berlin.de>    #+#  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026-12-13 15:30:39 by dtimofee          #+#    #+#             */
-/*   Updated: 2026-12-13 15:30:39 by dtimofee         ###   ########.fr       */
+/*   Updated: 2026-12-14 15:48:05 by dtimofee         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 class RPN {
 	private:
 	std::stack<double> _executionStack;
+	double applyOperator(double (*op)(double, double));
 
 	public:
 	RPN();
