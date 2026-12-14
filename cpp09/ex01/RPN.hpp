@@ -16,7 +16,6 @@
 class RPN {
 	private:
 	std::stack<double> _executionStack;
-	double applyOperator(double (*op)(double, double));
 
 	public:
 	RPN();
@@ -26,3 +25,6 @@ class RPN {
 
 	double compute(std::istringstream &expression);
 };
+
+template<typename T>
+bool isCorrectStack(const std::stack<T> &stack);

@@ -34,60 +34,32 @@ bool isCorrectStack(const std::stack<T> &stack) {
 	return stack.size() >= 2;
 }
 
-static double add(double left, double right) {
-	return left + right;
-}
-
-static double sub(double left, double right) {
-	return left - right;
-}
-
-static double mul(double left, double right) {
-	return left * right;
-}
-
-static double divide(double left, double right) {
-	return left / right;
-}
-
-typedef double (*Operation)(double, double);
-
-static Operation getOperator(char c) {
-	if(c == '+') {
-		return add;
-	}
-	if(c == '-') {
-		return sub;
-	}
-	if(c == '*') {
-		return mul;
-	}
-	if(c == '/') {
-		return divide;
-	}
-	return 0;
-}
-
-double RPN::applyOperator(Operation op) {
-	double right = _executionStack.top();
-	_executionStack.pop();
-	double left = _executionStack.top();
-	_executionStack.pop();
-	return op(left, right);
-}
-
 double RPN::compute(std::istringstream &expression) {
 	std::string token;
 	while(expression >> token) {
-		if(token.size() != 1) {
-			throw std::runtime_error("Error");
-		}
-		if(std::isdigit(static_cast<unsigned char>(token[0]))) {
+		if(token.size() == 1 && std::isdigit(static_cast<unsigned char>(token[0]))) {
 			_executionStack.push(strtod(token.c_str(), NULL));
-		} else if(getOperator(token[0]) == 0) {
-			throw std::runtime_error("Error");
-		} else if(isCorrectStack(_executionStack)) {
-			_executionStack.push(applyOperator(getOperator(token[0])));
+		} else if(token.size() == 1 && isCorrectStack(_executionStack)) {
+			double right = _executionStack.top();
+			_executionStack.pop();
+			double left = _executionStack.top();
+			_executionStack.pop();
+			switch(token[0]) {
+				case '+':
+					_executionStack.push(left + right);
+					break;
+				case '-':
+					_executionStack.push(left - right);
+					break;
+				case '*':
+					_executionStack.push(left * right);
+					break;
+				case '/':
+					_executionStack.push(left / right);
+					break;
+				default:
+					throw std::runtime_error("Error");
+			}
 		} else {
 			throw std::runtime_error("Error");
 		}
