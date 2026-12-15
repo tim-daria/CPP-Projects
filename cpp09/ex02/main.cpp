@@ -22,9 +22,7 @@ int	main(int argc, char **argv) {
 	try {
 		PmergeMe P;
 
-		std::istringstream input(argv[1]);
-		P.initialize(input);
-		P.printSequence("Before: ", P.getInput());
+		P.initialize(argc, argv);
 		P.sort();
 	} catch(std::exception &e) {
 		std::cerr << e.what() << std::endl;

@@ -31,9 +31,14 @@ PmergeMe &PmergeMe::operator=(const PmergeMe &other) {
 PmergeMe::~PmergeMe() {}
 
 static bool isDigits(const std::string &s) {
-	for (size_t i = 0; i < s.size(); ++i)
-		if (!isdigit(static_cast<unsigned char>(s[i])))
+	if (s.empty()) {
+		return false;
+	}
+	for (size_t i = 0; i < s.size(); ++i) {
+		if (!isdigit(static_cast<unsigned char>(s[i]))) {
 			return false;
+		}
+	}
 	return true;
 }
 
@@ -41,21 +46,22 @@ const std::vector<int> &PmergeMe::getInput() const {
 	return _input;
 }
 
-void PmergeMe::initialize(std::istringstream &input) {
-	std::string token;
-	while (input >> token) {
-		if (!isDigits(token)) {
+void PmergeMe::initialize(int argc, char **argv) {
+	for(int i = 1; i < argc; i++) {
+		if (!isDigits(argv[i])) {
 			throw std::runtime_error("Error");
 		}
 		errno = 0;
-		long num = std::strtol(token.c_str(), NULL, 10);
+		long num = std::strtol(argv[i], NULL, 10);
 		if(errno == ERANGE || num <= 0 || num > INT_MAX) {
 			throw std::runtime_error("Error");
 		}
 		_input.push_back(static_cast<int>(num));
 	}
-	if (_input.empty())
+	if (_input.empty()) {
 		throw std::runtime_error("Error");
+	}
+	printSequence("Before: ", _input);
 }
 
 static void sortVec(std::vector<int> &v)

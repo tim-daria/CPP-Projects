@@ -25,6 +25,6 @@ class PmergeMe {
 
 	const std::vector<int> &getInput() const;
 	void printSequence(std::string msg, const std::vector<int> &vector);
-	void initialize(std::istringstream &input);
+	void initialize(int argc, char **argv);
 	void sort();
 };
