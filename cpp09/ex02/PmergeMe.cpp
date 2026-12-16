@@ -6,7 +6,7 @@
 /*   By: dtimofee <dtimofee@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 15:52:01 by dtimofee          #+#    #+#             */
-/*   Updated: 2026/12/16 11:54:56 by dtimofee         ###   ########.fr       */
+/*   Updated: 2026/12/16 13:09:59 by dtimofee         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,10 @@
 #include <sys/time.h>
 #include <cerrno>
 #include "PmergeMe.hpp"
+
+typedef std::pair<int, int> Pair;
+typedef std::vector<Pair> PairVec;
+typedef std::deque<Pair> PairDeq;
 
 PmergeMe::PmergeMe() {}
 
@@ -32,6 +36,25 @@ PmergeMe &PmergeMe::operator=(const PmergeMe &other) {
 
 PmergeMe::~PmergeMe() {}
 
+const std::vector<int> &PmergeMe::getInput() const {
+	return _input;
+}
+
+void PmergeMe::printSequence(std::string msg, const std::vector<int> &vector) {
+	std::cout << msg;
+	for(std::vector<int>::const_iterator it = vector.begin(); it != vector.end(); it++) {
+		std::cout << *it << " ";
+	}
+	std::cout << std::endl;
+}
+
+static double nowUs()
+{
+	struct timeval tv;
+	gettimeofday(&tv, NULL);
+	return tv.tv_sec * 1000000.0 + tv.tv_usec;
+}
+
 static bool isDigits(const std::string &s) {
 	if (s.empty()) {
 		return false;
@@ -42,10 +65,6 @@ static bool isDigits(const std::string &s) {
 		}
 	}
 	return true;
-}
-
-const std::vector<int> &PmergeMe::getInput() const {
-	return _input;
 }
 
 void PmergeMe::initialize(int argc, char **argv) {
@@ -66,23 +85,19 @@ void PmergeMe::initialize(int argc, char **argv) {
 	printSequence("Before: ", _input);
 }
 
-static void sortVector(std::vector<int> &v)
-{
-    if (v.size() < 2)
-        return;
-
-    std::vector<std::pair<int, int> > pairs;
-    std::vector<int> winners;
-    for (size_t i = 0; i + 1 < v.size(); i += 2)
+static void makePairs(const std::vector<int> &v, PairVec &pairs, std::vector<int> &winners) {
+	for (size_t i = 0; i + 1 < v.size(); i += 2)
     {
         pairs.push_back(std::make_pair(std::max(v[i], v[i + 1]),
                                        std::min(v[i], v[i + 1])));
         winners.push_back(pairs.back().first);
     }
-    sortVector(winners);
+}
 
-    std::vector<std::pair<int, int> > sorted;
-    for (size_t i = 0; i < winners.size(); ++i)
+static PairVec orderPairs(PairVec &pairs, const std::vector<int> &winners) {
+	PairVec sorted;
+
+	for (size_t i = 0; i < winners.size(); ++i)
     {
         size_t j = 0;
         while (pairs[j].first != winners[i])
@@ -90,6 +105,20 @@ static void sortVector(std::vector<int> &v)
         sorted.push_back(pairs[j]);
         pairs.erase(pairs.begin() + j);
     }
+	return sorted;
+}
+
+static void sortVector(std::vector<int> &v)
+{
+    if (v.size() < 2)
+        return;
+
+    PairVec pairs;
+    std::vector<int> winners;
+	makePairs(v, pairs, winners);
+    sortVector(winners);
+
+    PairVec sorted = orderPairs(pairs, winners);
 
     std::vector<int> chain(1, sorted[0].second);
     chain.insert(chain.end(), winners.begin(), winners.end());
@@ -117,23 +146,19 @@ static void sortVector(std::vector<int> &v)
     v.swap(chain);
 }
 
-static void sortDeque(std::deque<int> &d)
-{
-    if (d.size() < 2)
-        return;
-
-    std::deque<std::pair<int, int> > pairs;
-    std::deque<int> winners;
-    for (size_t i = 0; i + 1 < d.size(); i += 2)
+static void makePairs(const std::deque<int> &v, PairDeq &pairs, std::deque<int> &winners) {
+	for (size_t i = 0; i + 1 < v.size(); i += 2)
     {
-        pairs.push_back(std::make_pair(std::max(d[i], d[i + 1]),
-                                       std::min(d[i], d[i + 1])));
+        pairs.push_back(std::make_pair(std::max(v[i], v[i + 1]),
+                                       std::min(v[i], v[i + 1])));
         winners.push_back(pairs.back().first);
     }
-    sortDeque(winners);
+}
 
-    std::deque<std::pair<int, int> > sorted;
-    for (size_t i = 0; i < winners.size(); ++i)
+static PairDeq orderPairs(PairDeq &pairs, const std::deque<int> &winners) {
+	PairDeq sorted;
+
+	for (size_t i = 0; i < winners.size(); ++i)
     {
         size_t j = 0;
         while (pairs[j].first != winners[i])
@@ -141,6 +166,20 @@ static void sortDeque(std::deque<int> &d)
         sorted.push_back(pairs[j]);
         pairs.erase(pairs.begin() + j);
     }
+	return sorted;
+}
+
+static void sortDeque(std::deque<int> &d)
+{
+	if (d.size() < 2)
+		return;
+
+    PairDeq pairs;
+    std::deque<int> winners;
+    makePairs(d, pairs, winners);
+    sortDeque(winners);
+
+	PairDeq sorted = orderPairs(pairs, winners);
 
     std::deque<int> chain(1, sorted[0].second);
     chain.insert(chain.end(), winners.begin(), winners.end());
@@ -166,21 +205,6 @@ static void sortDeque(std::deque<int> &d)
         curr = next;
     }
     d.swap(chain);
-}
-
-void PmergeMe::printSequence(std::string msg, const std::vector<int> &vector) {
-	std::cout << msg;
-	for(std::vector<int>::const_iterator it = vector.begin(); it != vector.end(); it++) {
-		std::cout << *it << " ";
-	}
-	std::cout << std::endl;
-}
-
-static double nowUs()
-{
-	struct timeval tv;
-	gettimeofday(&tv, NULL);
-	return tv.tv_sec * 1000000.0 + tv.tv_usec;
 }
 
 void PmergeMe::sort() {
